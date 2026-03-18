@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0f0e;
+    --paper: #f5f2eb;
+    --paper-dark: #ede9df;
+    --accent: #c8401a;
+    --accent2: #1a4dc8;
+    --accent3: #2a7a4f;
+    --muted: #7a7568;
+    --rule: #c8c0b0;
+    --highlight: #f0e84a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    line-height: 1.65;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 48px 40px 80px;
+  }
+
+  /* HEADER */
+  .masthead {
+    border-top: 5px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    padding: 24px 0 20px;
+    margin-bottom: 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 24px;
+  }
+  .masthead-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .masthead h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 58px;
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+  }
+  .masthead h1 span { color: var(--accent); }
+  .masthead-meta {
+    text-align: right;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 2;
+  }
+  .masthead-meta strong {
+    display: block;
+    font-size: 13px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* CLASSIFICATION BANNER */
+  .banner {
+    background: var(--accent);
+    color: white;
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 7px;
+    margin-bottom: 40px;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 52px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    color: var(--rule);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .section-title span { color: var(--accent); }
+
+  /* EXECUTIVE SUMMARY BOX */
+  .exec-summary {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 28px 32px;
+    margin-bottom: 40px;
+    position: relative;
+  }
+  .exec-summary::before {
+    content: 'EXECUTIVE SUMMARY';
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 12px;
+  }
+  .exec-summary p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #d8d4cb;
+  }
+  .exec-summary strong { color: white; }
+
+  /* COMPETITOR CARDS */
+  .competitor-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .competitor-card {
+    border: 1.5px solid var(--ink);
+    margin-bottom: -1.5px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+  }
+  .competitor-card:first-child { border-radius: 0; }
+
+  .card-identity {
+    background: var(--paper-dark);
+    padding: 18px 20px;
+    border-right: 1.5px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card-identity-top {}
+  .card-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .card-type.direct { color: var(--accent); }
+  .card-type.indirect { color: var(--accent2); }
+  .card-type.adjacent { color: var(--accent3); }
+  .card-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .card-tagline {
+    font-size: 11.5px;
+    color: var(--muted);
+    font-style: italic;
+    line-height: 1.5;
+  }
+  .card-pricing {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+  }
+  .card-pricing-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .card-pricing-val {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .card-target {
+    margin-top: 10px;
+  }
+  .card-target-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .card-details {
+    padding: 18px 22px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 0;
+  }
+  .detail-block {
+    padding: 10px 12px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .detail-block:nth-child(2) { border-right: none; }
+  .detail-block:nth-child(3) { border-right: none; border-bottom: none; grid-column: 1 / -1; }
+  .detail-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .detail-label.strength { color: var(--accent3); }
+  .detail-label.weakness { color: var(--accent); }
+  .detail-label.differentiator { color: var(--accent2); }
+  .detail-label.moat { color: var(--ink); }
+  .detail-text {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #2a2826;
+  }
+
+  /* THREAT BADGE */
+  .threat-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent);
+    color: white;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    margin-top: 6px;
+  }
+
+  /* POSITIONING MAP */
+  .map-container {
+    background: white;
+    border: 1.5px solid var(--ink);
+    padding: 32px;
+    position: relative;
+  }
+  .map-canvas {
+    position: relative;
+    width: 100%;
+    height: 520px;
+  }
+
+  /* GAP ANALYSIS */
+  .gap-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .gap-card {
+    border: 1.5px solid var(--ink);
+    padding: 20px;
+    position: relative;
+    background: white;
+  }
+  .gap-card.contested {
+    background: #fff3f0;
+    border-color: var(--accent);
+  }
+  .gap-card.uncontested {
+    background: #f0fff5;
+    border-color: var(--accent3);
+  }
+  .gap-card-status {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .gap-card.contested .gap-card-status { color: var(--accent); }
+  .gap-card.uncontested .gap-card-status { color: var(--accent3); }
+  .gap-card h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 19px;
+    margin-bottom: 8px;
+    line-height: 1.1;
+  }
+  .gap-card p {
+    font-size: 12.5px;
+    color: #3a3830;
+    line-height: 1.6;
+  }
+
+  /* THREAT ASSESSMENT */
+  .threat-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .threat-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    background: var(--ink);
+    color: var(--paper);
+    text-align: left;
+    font-weight: 400;
+  }
+  .threat-table td {
+    padding: 11px 14px;
+    font-size: 12.5px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .threat-table tr:last-child td { border-bottom: none; }
+  .threat-table tr:nth-child(even) td { background: var(--paper-dark); }
+  .threat-meter {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+  }
+  .threat-pip {
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid var(--muted);
+    border-radius: 50%;
+  }
+  .threat-pip.filled { background: var(--accent); border-color: var(--accent); }
+  .threat-pip.filled.med { background: #e8a020; border-color: #e8a020; }
+  .threat-pip.filled.low { background: var(--accent3); border-color: var(--accent3); }
+
+  /* STRATEGY SECTION */
+  .strategy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1.5px solid var(--ink);
+  }
+  .strategy-card {
+    padding: 22px 24px;
+    border-right: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .strategy-card:nth-child(even) { border-right: none; }
+  .strategy-card:nth-last-child(-n+2) { border-bottom: none; }
+  .strategy-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--rule);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .strategy-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .strategy-body {
+    font-size: 12.5px;
+    color: #3a3830;
+    line-height: 1.65;
+  }
+
+  /* VERDICT BOX */
+  .verdict {
+    background: var(--ink);
+    color: white;
+    padding: 32px;
+    margin-top: 40px;
+  }
+  .verdict::before {
+    content: '/// STRATEGIC VERDICT';
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .verdict p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #d8d4cb;
+    max-width: 840px;
+  }
+  .verdict strong { color: white; }
+
+  /* FOOTER */
+  .doc-footer {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1.5px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* CALLOUT */
+  .callout {
+    border-left: 4px solid var(--accent);
+    padding: 14px 18px;
+    background: #fff8f6;
+    margin: 16px 0;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .callout strong { color: var(--accent); }
+
+  /* INLINE CHART */
+  .chart-wrap {
+    margin: 24px 0;
+  }
+
+  ul.intel-list {
+    list-style: none;
+    padding: 0;
+  }
+  ul.intel-list li {
+    padding: 8px 0 8px 18px;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  ul.intel-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+  }
+  ul.intel-list li:last-child { border-bottom: none; }
+  ul.intel-list li strong { font-weight: 600; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .col-head {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .highlight-pill {
+    display: inline-block;
+    background: var(--highlight);
+    color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 2px 8px;
+    font-weight: 500;
+    margin: 2px 2px 2px 0;
+  }
+
+  /* NAV */
+  .toc {
+    background: var(--paper-dark);
+    border: 1.5px solid var(--ink);
+    padding: 20px 24px;
+    margin-bottom: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 24px;
+  }
+  .toc-head {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    grid-column: 1 / -1;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .toc-item {
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+    border-bottom: 1px dotted var(--rule);
+    color: var(--ink);
+  }
+  .toc-item span {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 680px) {
+    body { padding: 24px 16px 48px; }
+    .masthead { grid-template-columns: 1fr; }
+    .masthead h1 { font-size: 38px; }
+    .masthead-meta { text-align: left; }
+    .competitor-card { grid-template-columns: 1fr; }
+    .card-identity { border-right: none; border-bottom: 1.5px solid var(--ink); }
+    .card-details { grid-template-columns: 1fr; }
+    .detail-block { border-right: none; }
+    .gap-grid { grid-template-columns: 1fr; }
+    .strategy-grid { grid-template-columns: 1fr; }
+    .strategy-card { border-right: none !important; }
+    .two-col { grid-template-columns: 1fr; }
+    .toc { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div>
+    <div class="masthead-label">Competitive Intelligence Report · Commercial Fleet Insurance · March 2026</div>
+    <h1>NIRVANA<br><span>INSURANCE</span><br>CI BRIEF</h1>
+  </div>
+  <div class="masthead-meta">
+    <strong>CLASSIFICATION</strong>
+    Internal Use Only<br>
+    <strong>PREPARED FOR</strong>
+    Strategy & Product<br>
+    <strong>COVERAGE</strong>
+    10 Competitors<br>
+    <strong>DATA AS OF</strong>
+    Q1 2026
+  </div>
+</div>
+
+<div class="banner">⬛ Proprietary Intelligence — Not for External Distribution ⬛</div>
+
+<!-- TOC -->
+<div class="toc">
+  <div class="toc-head">Contents</div>
+  <div class="toc-item">01 · Executive Summary <span>↓</span></div>
+  <div class="toc-item">02 · Competitor Profiles <span>↓</span></div>
+  <div class="toc-item">03 · Market Positioning Map <span>↓</span></div>
+  <div class="toc-item">04 · Gap Analysis <span>↓</span></div>
+  <div class="toc-item">05 · Competitive Moats <span>↓</span></div>
+  <div class="toc-item">06 · Threat Assessment <span>↓</span></div>
+  <div class="toc-item">07 · Opportunity Identification <span>↓</span></div>
+  <div class="toc-item">08 · Strategic Recommendation <span>↓</span></div>
+</div>
+
+<!-- EXEC SUMMARY -->
+<div class="exec-summary">
+  <p>
+    Nirvana Insurance operates in a <strong>$167B+ and growing commercial truck insurance market</strong> at a rare structural inflection point: legacy actuarial pricing is being replaced by real-time behavioral risk scoring, and the incumbents are too slow and too broad to lead that transition. Nirvana's position — <strong>AI-native, trucking-exclusive, vertically integrated from underwriting through claims through safety coaching</strong> — is the strongest in the market. No single competitor replicates all three layers simultaneously. The greatest threats are not insurtechs but <strong>Progressive Commercial</strong> (distribution scale) and <strong>Samsara</strong> (data leverage), each capable of executing a flanking attack if Nirvana under-invests in agent relationships or data-network depth. The most significant uncontested opportunities are: <strong>(1) mid-market fleets (10–99 units) that are too large for telematics-discount programs but too small for enterprise carriers</strong>, (2) <strong>non-trucking commercial fleets that no tech-native insurer has seriously prioritized</strong>, and (3) <strong>the full claims intelligence layer as a standalone data product</strong>. The strategic imperative is clear: <strong>deepen the flywheel, not broaden the target.</strong>
+  </p>
+</div>
+
+<!-- SECTION 1: COMPETITOR PROFILES -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-title">COMPETITOR <span>PROFILES</span></div>
+  </div>
+
+  <div class="competitor-grid">
+
+    <!-- PROGRESSIVE -->
+    <div class="competitor-card">
+      <div class="card-identity">
+        <div class="card-identity-top">
+          <div class="card-type direct">● Direct Competitor</div>
+          <div class="card-name">Progressive Commercial</div>
+          <div class="card-tagline">The 800-lb gorilla. Market leader by share, scale, and agent network depth.</div>
+        </div>
+        <div>
+          <div class="card-pricing">
+            <div class="card-pricing-label">Pricing Model</div>
+            <div class="card-pricing-val">Static + UBI hybrid. ~$746–$954/mo (specialty). Rate hikes 20%+ YoY industry-wide.</div>
+          </div>
+          <div class="card-target">
+            <div class="card-target-label">Target Customer</div>
+            <div style="font-size:12px; line-height:1.5;">Owner-operators to large fleets. All freight types. National scale.</div>
+          </div>
+          <div class="threat-badge">⚑ PRIMARY THREAT</div>
+        </div>
+      </div>
+      <div class="card-details">
+        <div class="detail-block">
+          <div class="detail-label strength">Strengths</div>
+          <div class="detail-text">~15% commercial truck market share (NAIC). A+ AM Best. 5-decade trucking experience. Massive independent agent network. Smart Haul ELD telematics program. 24/7 in-house heavy-truck claims. Brand trust across all fleet sizes.</div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-label weakness">Weaknesses</div>
+          <div class="detail-text">Pricing still anchored to static actuarial tables with UBI as an add-on, not the core. Cannot reward real-time behavioral improvement mid-term. Safety coaching is reactive, not proactive. No vertically integrated safety OS.</div>
+        </div>
+        <div class="detail-block" style="grid-column: 1/-1; border-right:none;">
+          <div class="detail-label differentiator">Key Differentiator</div>
+          <div class="detail-text"><strong>Distribution reach.</strong> Their agent relationships and brand recognition are nearly impossible to replicate from scratch. They reach customers Nirvana hasn't yet — and their scale means they can absorb adverse selection losses that would cripple a startup. Smart Haul is a credible telematics play; the risk is they deepen it aggressively.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAMSARA -->
+    <div class="competitor-card">
+      <div class="card-identity">
+        <div class="card-identity-top">
+          <div class="card-type direct">● Direct-Adjacent</div>
+          <div class="card-name">Samsara</div>
+          <div class="card-tagline">Fleet OS leader sitting on a data mountain — insurance is the next logical step.</div>
+        </div>
+        <div>
+          <div class="card-pricing">
+            <div class="card-pricing-label">Pricing Model</div>
+            <div class="card-pricing-val">SaaS: $27–33/vehicle/month. Partners with Progressive, Marsh, eMaxx for insurance discounts.</div>
+          </div>
+          <div class="card-target">
+            <div class="card-target-label">Target Customer</div>
+            <div style="font-size:12px; line-height:1.5;">Enterprise fleets (175+ units). All fleet verticals. NYSE: IOT.</div>
+          </div>
+          <div class="threat-badge">⚑ HIGH THREAT — WATCH</div>
+        </div>
+      </div>
+      <div class="card-details">
+        <div class="detail-block">
+          <div class="detail-label strength">Strengths</div>
+          <div class="detail-text">Rated #1 fleet management platform on G2 all of 2025. 90B+ miles of safety data from AI dash cams. Proven crash rate reduction of ~75% for full-program customers. Open API marketplace with insurance partners embedded. Strong enterprise NPS and retention.</div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-label weakness">Weaknesses</div>
+          <div class="detail-text">Not an insurer — currently facilitates discounts via partners, does not bear risk. Entering insurance would require carrier relationships, regulatory licensing, capital reserves, and actuarial build-out. Primarily enterprise-focused; weak with small carriers (1–9 units).</div>
+        </div>
+        <div class="detail-block" style="grid-column: 1/-1; border-right:none;">
+          <div class="detail-label differentiator">Key Differentiator</div>
+          <div class="detail-text"><strong>Data platform leverage.</strong> Samsara's moat is that it already has the telematics relationship and daily operational data for tens of thousands of fleets. Think of them as a sleeping giant: not yet in the insurance ring, but holding the best gloves. If they launch an MGA or acquire an insurer, they could replicate Nirvana's core value proposition in enterprise in 18–24 months.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HDVI / FAIRMATIC -->
+    <div class="competitor-card">
+      <div class="card-identity">
+        <div class="card-identity-top">
+          <div class="card-type direct">● Direct Competitor</div>
+          <div class="card-name">HDVI & Fairmatic/Leeo</div>
+          <div class="card-tagline">Tech-native trucking insurtechs with dynamic pricing — Nirvana's closest structural mirrors.</div>
+        </div>
+        <div>
+          <div class="card-pricing">
+            <div class="card-pricing-label">Pricing Model</div>
+            <div class="card-pricing-val">Dynamic telematics-based pricing. HDVI Shift: up to 20% monthly savings. Fairmatic: per-mile + performance component.</div>
+          </div>
+          <div class="card-target">
+            <div class="card-target-label">Target Customer</div>
+            <div style="font-size:12px; line-height:1.5;">HDVI: mid-large fleets (10–500+ units). Fairmatic: general commercial fleets via brokers.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-details">
+        <div class="detail-block">
+          <div class="detail-label strength">Strengths</div>
+          <div class="detail-text">HDVI: $87M total raised; real-time dynamic pricing via HDVI Shift; Nexar AI dashcam partnership (2025). Fairmatic (now Leeo): 200B+ miles training data; broker-first distribution channel; $88M raised. Both offer meaningful alternatives to legacy pricing.</div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-label weakness">Weaknesses</div>
+          <div class="detail-text">Neither has Nirvana's 30B trucking-specific miles at Series D scale ($1.5B). Claims operations are not fully in-house or at Nirvana's closure rate. Both lack the full safety coaching OS. Fairmatic's CEO change (2025) and rebrand introduce execution risk.</div>
+        </div>
+        <div class="detail-block" style="grid-column: 1/-1; border-right:none;">
+          <div class="detail-label differentiator">Key Differentiator</div>
+          <div class="detail-text"><strong>Fairmatic's broker-first model</strong> is a distribution differentiation worth monitoring — it co-opts agents rather than competing with them, which could accelerate market penetration. <strong>HDVI's monthly dynamic pricing</strong> is a legitimate product differentiator that Nirvana should continue to benchmark against aggressively.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CANAL -->
+    <div class="competitor-card">
+      <div class="card-identity">
+        <div class="card-identity-top">
+          <div class="card-type direct">● Direct Competitor</div>
+          <div class="card-name">Canal Insurance</div>
+          <div class="card-tagline">85+ years of specialized trucking underwriting. The institutional incumbent.</div>
+        </div>
+        <div>
+          <div class="card-pricing">
+            <div class="card-pricing-label">Pricing Model</div>
+            <div class="card-pricing-val">Traditional agent-driven. Specialty non-standard risks. Flexible underwriting appetite for hard-to-place accounts.</div>
+          </div>
+          <div class="card-target">
+            <div class="card-target-label">Target Customer</div>
+            <div style="font-size:12px; line-height:1.5;">Non-standard trucking risks. Agents specializing in transportation. All fleet sizes.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-details">
+        <div class="detail-block">
+          <div class="detail-label strength">Strengths</div>
+          <div class="detail-text">85+ year trucking specialist. A- AM Best. Deep agency relationships in non-standard transportation segments. New CUO appointment (Dec 2025) signals underwriting modernization intent. Experience underwriting fleets that others decline.</div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-label weakness">Weaknesses</div>
+          <div class="detail-text">No real-time telematics pricing. Static underwriting processes despite recent leadership changes. Limited digital distribution. Primarily reactive on claims and safety. Not positioned for data-driven behavioral pricing at scale.</div>
+        </div>
+        <div class="detail-block" style="grid-column: 1/-1; border-right:none;">
+          <div class="detail-label differentiator">Key Differentiator</div>
+          <div class="detail-text"><strong>Non-standard risk appetite.</strong> Canal insures fleets that progressive tech-first carriers screen out — new authorities, spotty safety records, unusual cargo. This is not a space Nirvana currently plays in, and that's appropriate. The overlap is primarily in standard-risk owner-operators where Canal's agent network competes on relationship.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GREAT WEST -->
+    <div class="competitor-card">
+      <div class="card-identity">
+        <div class="card-identity-top">
+          <div class="card-type indirect">● Indirect / Traditional</div>
+          <div class="card-name">Great West Casualty</div>
+          <div class="card-tagline">70 years of pure trucking focus. The most trusted name in the industry.</div>
+        </div>
+        <div>
+          <div class="card-pricing">
+            <div class="card-pricing-label">Pricing Model</div>
+            <div class="card-pricing-val">Traditional actuarial. Agent-distributed. Flexible underwriting; competitive for safety-conscious mid-size carriers.</div>
+          </div>
+          <div class="card-target">
+            <div class="card-target-label">Target Customer</div>
+            <div style="font-size:12px; line-height:1.5;">Owner-operators to large motor carriers. All freight types. Agent-driven relationships.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-details">
+        <div class="detail-block">
+          <div class="detail-label strength">Strengths</div>
+          <div class="detail-text">A+ AM Best. Nearly 70 years of trucking-exclusive underwriting. Exceptional claims reputation — adjusters who "speak trucking." Award-winning claims service. Old Republic parent (financial stability). Safety seminars and risk control consultations included. Deep broker trust built over decades.</div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-label weakness">Weaknesses</div>
+          <div class="detail-text">Zero telematics or AI-driven pricing capability. No dynamic behavioral scoring. Safety resources are educational, not real-time. Renewal rate hikes driven by industry trends, not individual performance. No digital-first quote/bind experience.</div>
+        </div>
+        <div class="detail-block" style="grid-column: 1/-1; border-right:none;">
+          <div class="detail-label differentiator">Key Differentiator</div>
+          <div class="detail-text"><strong>Brand trust and claims quality</strong> are genuinely differentiated — truckers who have filed claims with GWC often become advocates for life. This is the hardest moat to compete with in the short term. However, safe fleets are systematically overpaying relative to their actual risk profile under GWC's model — which is Nirvana's core acquisition argument.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOTIVE -->
+    <div class="competitor-card">
+      <div class="card-identity">
+        <div class="card-identity-top">
+          <div class="card-type indirect">● Indirect / Telematics</div>
+          <div class="card-name">Motive</div>
+          <div class="card-tagline">KeepTruckin's evolution. ELD compliance leader eyeing insurance integration.</div>
+        </div>
+        <div>
+          <div class="card-pricing">
+            <div class="card-pricing-label">Pricing Model</div>
+            <div class="card-pricing-val">SaaS fleet management. Insurance discount partnerships (not direct insurer). ~$25–35/vehicle/mo.</div>
+          </div>
+          <div class="card-target">
+            <div class="card-target-label">Target Customer</div>
+            <div style="font-size:12px; line-height:1.5;">SMB to mid-market fleets. Strong with owner-operators & 1–50 unit carriers.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-details">
+        <div class="detail-block">
+          <div class="detail-label strength">Strengths</div>
+          <div class="detail-text">G2 #2 fleet management (97.2 score). Strong SMB penetration among trucking's core 1–9 unit segment. ELD compliance core competency creates daily operational touchpoint. Driver safety AI dashcams with coaching. Large existing fleet data asset.</div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-label weakness">Weaknesses</div>
+          <div class="detail-text">Not an insurer. Customer satisfaction meaningfully below Samsara (70% vs 84%). Data quality concerns (customer complaints about footage quality and support). No bearing of underwriting risk. Would need massive regulatory/capital buildout to compete directly.</div>
+        </div>
+        <div class="detail-block" style="grid-column: 1/-1; border-right:none;">
+          <div class="detail-label differentiator">Key Differentiator</div>
+          <div class="detail-text"><strong>SMB fleet penetration.</strong> Motive has meaningful presence with the same 1–9 unit carriers Nirvana serves — the risk being that Motive's data relationships with these fleets could be leveraged by a future insurance partner (or Motive itself) to undercut Nirvana's customer acquisition. Nirvana's integration with Motive data is both an asset and a dependency to manage.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LYTX -->
+    <div class="competitor-card">
+      <div class="card-identity">
+        <div class="card-identity-top">
+          <div class="card-type indirect">● Indirect / Telematics</div>
+          <div class="card-name">Lytx</div>
+          <div class="card-tagline">Video telematics pioneer. Oldest safety data in the market.</div>
+        </div>
+        <div>
+          <div class="card-pricing">
+            <div class="card-pricing-label">Pricing Model</div>
+            <div class="card-pricing-val">SaaS: ~$40–45+/vehicle/month. Premium video safety positioning. Long-term contracts preferred.</div>
+          </div>
+          <div class="card-target">
+            <div class="card-target-label">Target Customer</div>
+            <div style="font-size:12px; line-height:1.5;">Enterprise and large mid-market fleets. Safety-focused operations across verticals.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-details">
+        <div class="detail-block">
+          <div class="detail-label strength">Strengths</div>
+          <div class="detail-text">Decades of video telematics data — arguably the longest-tenured behavioral dataset in commercial fleets. Strong insurance partnership ecosystem. Proven risk reduction claims for enterprise fleets. Closed ecosystem with proprietary analytics.</div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-label weakness">Weaknesses</div>
+          <div class="detail-text">Weakest customer satisfaction of major telematics players (G2: 62.6 vs Samsara's 99). Closed platform limits integrations. Pricing transparency concerns. Not an insurer. Struggles with SMB market. Legacy architecture increasingly challenged by newer entrants.</div>
+        </div>
+        <div class="detail-block" style="grid-column: 1/-1; border-right:none;">
+          <div class="detail-label differentiator">Key Differentiator</div>
+          <div class="detail-text"><strong>Longitudinal safety video data.</strong> Lytx's years of video-based behavioral records are genuinely valuable for claims defense and risk modeling. However, their closed ecosystem and declining satisfaction ratings suggest they are more likely a <em>data partnership target</em> than a competitive threat to Nirvana's core insurer business.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRAVELERS / NATIONWIDE -->
+    <div class="competitor-card">
+      <div class="card-identity">
+        <div class="card-identity-top">
+          <div class="card-type indirect">● Indirect / Traditional</div>
+          <div class="card-name">Travelers & Nationwide</div>
+          <div class="card-tagline">Generalist carriers with commercial auto lines. Scale without specialization.</div>
+        </div>
+        <div>
+          <div class="card-pricing">
+            <div class="card-pricing-label">Pricing Model</div>
+            <div class="card-pricing-val">Traditional actuarial. Volume-based enterprise pricing. Broad commercial lines bundling common.</div>
+          </div>
+          <div class="card-target">
+            <div class="card-target-label">Target Customer</div>
+            <div style="font-size:12px; line-height:1.5;">Mid-market to enterprise. Broad commercial accounts. Multi-line relationships.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-details">
+        <div class="detail-block">
+          <div class="detail-label strength">Strengths</div>
+          <div class="detail-text">Multi-line bundling (commercial property + auto + liability) creates stickiness. Financial strength ratings (A+). Broad geographic coverage. Enterprise risk management capabilities. Agent network breadth. Can absorb large fleet losses that smaller carriers cannot.</div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-label weakness">Weaknesses</div>
+          <div class="detail-text">Trucking is a line of business, not an identity — underwriters lack deep motor carrier specialization. No telematics-driven behavioral pricing. Static renewal process frustrates data-forward fleets. Cannot reward safety in real time. Slow to innovate.</div>
+        </div>
+        <div class="detail-block" style="grid-column: 1/-1; border-right:none;">
+          <div class="detail-label differentiator">Key Differentiator</div>
+          <div class="detail-text"><strong>Multi-line bundling and enterprise relationships.</strong> For large commercial accounts that need property, general liability, workers' comp, AND auto in a single relationship, Travelers and Nationwide win on convenience. Nirvana's counter-positioning: <em>we price your auto risk correctly; bring your broker to handle the rest.</em></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OVERDRIVE / KOAN / MGA -->
+    <div class="competitor-card">
+      <div class="card-identity">
+        <div class="card-identity-top">
+          <div class="card-type direct">● Direct (Emerging)</div>
+          <div class="card-name">Koan, Overdrive & Tech MGAs</div>
+          <div class="card-tagline">AI-first distribution plays. Lighter tech stacks, faster to market via MGA model.</div>
+        </div>
+        <div>
+          <div class="card-pricing">
+            <div class="card-pricing-label">Pricing Model</div>
+            <div class="card-pricing-val">MGA-model: risk borne by capacity providers. Tech-forward quoting and binding. Pricing varies by risk profile.</div>
+          </div>
+          <div class="card-target">
+            <div class="card-target-label">Target Customer</div>
+            <div style="font-size:12px; line-height:1.5;">Koan: small trucking carriers. Overdrive: owner-operators & non-standard. Tech MGAs: agent-distributed trucking.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-details">
+        <div class="detail-block">
+          <div class="detail-label strength">Strengths</div>
+          <div class="detail-text">Faster time-to-market via MGA structure (no need to be licensed carrier). Digital-first UX for quote/bind. Some AI underwriting experimentation. Lower capital requirements. Ability to serve non-standard or underserved niches. Koan specifically targets AI underwriting for small carriers.</div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-label weakness">Weaknesses</div>
+          <div class="detail-text">MGA model means they don't bear risk, limiting alignment on loss outcomes. No proprietary telematics data moat. Dependent on capacity provider appetite. Cannot build claims and safety OS without carrier status. Limited funding vs. Nirvana's $260M+ total raised.</div>
+        </div>
+        <div class="detail-block" style="grid-column: 1/-1; border-right:none;">
+          <div class="detail-label differentiator">Key Differentiator</div>
+          <div class="detail-text"><strong>Speed and niche agility.</strong> MGAs can underwrite risk profiles that full-stack carriers haven't modeled yet — new authorities, specialty cargo, non-trucking fleet types. The structural risk: they are building on borrowed infrastructure. Nirvana's full-stack carrier status is a genuine competitive barrier here.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADJACENT INSURTECHS -->
+    <div class="competitor-card">
+      <div class="card-identity">
+        <div class="card-identity-top">
+          <div class="card-type adjacent">● Adjacent Watch</div>
+          <div class="card-name">Coalition, Corvus & Pie Insurance</div>
+          <div class="card-tagline">Well-funded insurtechs with AI DNA — potential adjacency threats.</div>
+        </div>
+        <div>
+          <div class="card-pricing">
+            <div class="card-pricing-label">Pricing Model</div>
+            <div class="card-pricing-val">Coalition/Corvus: cyber & specialty commercial. Pie: small biz workers' comp. All data-driven pricing.</div>
+          </div>
+          <div class="card-target">
+            <div class="card-target-label">Target Customer</div>
+            <div style="font-size:12px; line-height:1.5;">SMBs across multiple verticals. Not currently trucking-specific.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-details">
+        <div class="detail-block">
+          <div class="detail-label strength">Strengths</div>
+          <div class="detail-text">Coalition: $250M+ raised, AI-driven cyber insurer with MGA + carrier hybrid model. Corvus: acquired by Travelers (2024) — now has major carrier backing. Pie: $315M raised, SMB focus, digital distribution at scale. All have demonstrated AI underwriting capability and could pivot lines.</div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-label weakness">Weaknesses</div>
+          <div class="detail-text">None have trucking-specific data, FMCSA compliance expertise, or telematics integrations built for commercial motor carriers. Trucking is a deeply specialized risk class — the learning curve is steep and the capital requirements are significant.</div>
+        </div>
+        <div class="detail-block" style="grid-column: 1/-1; border-right:none;">
+          <div class="detail-label differentiator">Key Differentiator</div>
+          <div class="detail-text"><strong>Adjacent threat rating: LOW-MEDIUM.</strong> These companies have the AI and insurtech infrastructure to theoretically enter trucking, but the domain expertise and proprietary data moat that Nirvana has built over 4 years would represent a multi-year catch-up effort. The greater risk is if one of them <em>acquires</em> a trucking-specialist MGA or carrier to leapfrog organic buildout. Monitor Coalition most closely given its aggressive expansion pattern.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SECTION 2: POSITIONING MAP -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-title">MARKET POSITIONING <span>MAP</span></div>
+  </div>
+  <div class="map-container">
+    <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:18px;">
+      Axes: AI / Data Sophistication (Y) · Breadth of Commercial Fleet Coverage (X)
+    </div>
+
+    <svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:'DM Sans',sans-serif;">
+      <!-- Grid background -->
+      <rect width="800" height="520" fill="#faf8f3"/>
+
+      <!-- Quadrant fills -->
+      <rect x="60" y="20" width="340" height="230" fill="#fff3f0" opacity="0.5"/>
+      <rect x="400" y="20" width="360" height="230" fill="#f0fff5" opacity="0.5"/>
+      <rect x="60" y="250" width="340" height="230" fill="#f5f5f5" opacity="0.4"/>
+      <rect x="400" y="250" width="360" height="230" fill="#f0f5ff" opacity="0.4"/>
+
+      <!-- Quadrant labels -->
+      <text x="75" y="38" font-size="9" fill="#c8401a" font-family="'DM Mono',monospace" letter-spacing="0.15em" text-transform="uppercase" opacity="0.7">AI-NATIVE, NARROW FOCUS</text>
+      <text x="415" y="38" font-size="9" fill="#2a7a4f" font-family="'DM Mono',monospace" letter-spacing="0.15em" opacity="0.7">AI-NATIVE, BROAD COVERAGE</text>
+      <text x="75" y="268" font-size="9" fill="#888" font-family="'DM Mono',monospace" letter-spacing="0.15em" opacity="0.7">LEGACY, NARROW FOCUS</text>
+      <text x="415" y="268" font-size="9" fill="#1a4dc8" font-family="'DM Mono',monospace" letter-spacing="0.15em" opacity="0.7">LEGACY, BROAD COVERAGE</text>
+
+      <!-- Axes -->
+      <line x1="60" y1="480" x2="760" y2="480" stroke="#0d0f0e" stroke-width="2"/>
+      <line x1="60" y1="20" x2="60" y2="480" stroke="#0d0f0e" stroke-width="2"/>
+
+      <!-- Axis center crosshair -->
+      <line x1="400" y1="20" x2="400" y2="480" stroke="#c8c0b0" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="60" y1="250" x2="760" y2="250" stroke="#c8c0b0" stroke-width="1" stroke-dasharray="4,4"/>
+
+      <!-- Axis labels -->
+      <text x="400" y="510" font-size="11" fill="#0d0f0e" text-anchor="middle" font-weight="600" font-family="'DM Sans',sans-serif">BREADTH OF COMMERCIAL FLEET COVERAGE →</text>
+      <text x="14" y="250" font-size="11" fill="#0d0f0e" text-anchor="middle" font-weight="600" font-family="'DM Sans',sans-serif" transform="rotate(-90,14,250)">AI / DATA SOPHISTICATION →</text>
+
+      <!-- Axis end labels -->
+      <text x="70" y="496" font-size="9" fill="#888" font-family="'DM Mono',monospace">NARROW / SPECIALIST</text>
+      <text x="640" y="496" font-size="9" fill="#888" font-family="'DM Mono',monospace">BROAD / GENERALIST</text>
+      <text x="65" y="32" font-size="9" fill="#888" font-family="'DM Mono',monospace">HIGH</text>
+      <text x="65" y="470" font-size="9" fill="#888" font-family="'DM Mono',monospace">LOW</text>
+
+      <!-- Tick marks X -->
+      <line x1="200" y1="476" x2="200" y2="484" stroke="#888" stroke-width="1"/>
+      <line x1="400" y1="476" x2="400" y2="484" stroke="#888" stroke-width="1"/>
+      <line x1="600" y1="476" x2="600" y2="484" stroke="#888" stroke-width="1"/>
+
+      <!-- NIRVANA — top-left quadrant, dominant -->
+      <!-- Glow ring -->
+      <circle cx="195" cy="95" r="30" fill="none" stroke="#c8401a" stroke-width="1.5" stroke-dasharray="3,3" opacity="0.5"/>
+      <circle cx="195" cy="95" r="22" fill="#c8401a" opacity="0.15"/>
+      <circle cx="195" cy="95" r="16" fill="#c8401a"/>
+      <text x="195" y="99" font-size="9" fill="white" text-anchor="middle" font-weight="600" dy="1">NIR</text>
+      <text x="195" y="138" font-size="11" fill="#c8401a" text-anchor="middle" font-weight="700" font-family="'DM Sans',sans-serif">NIRVANA</text>
+      <text x="195" y="152" font-size="9" fill="#c8401a" text-anchor="middle" font-family="'DM Mono',monospace">YOU ARE HERE</text>
+
+      <!-- PROGRESSIVE — far right, medium-high AI -->
+      <circle cx="685" cy="175" r="20" fill="#0d0f0e"/>
+      <text x="685" y="179" font-size="8" fill="white" text-anchor="middle" font-weight="600">PRG</text>
+      <text x="685" y="208" font-size="10.5" fill="#0d0f0e" text-anchor="middle" font-weight="600">Progressive</text>
+      <text x="685" y="220" font-size="9" fill="#888" text-anchor="middle" font-family="'DM Mono',monospace">Commercial</text>
+
+      <!-- SAMSARA — upper middle, moderate breadth -->
+      <circle cx="430" cy="80" r="17" fill="#1a4dc8"/>
+      <text x="430" y="84" font-size="8" fill="white" text-anchor="middle" font-weight="600">SAM</text>
+      <text x="430" y="112" font-size="10.5" fill="#1a4dc8" text-anchor="middle" font-weight="600">Samsara</text>
+      <text x="430" y="124" font-size="9" fill="#888" text-anchor="middle" font-family="'DM Mono',monospace">(fleet OS)</text>
+
+      <!-- HDVI -->
+      <circle cx="230" cy="148" r="12" fill="#e8a020"/>
+      <text x="230" y="152" font-size="8" fill="white" text-anchor="middle" font-weight="600">HDV</text>
+      <text x="230" y="175" font-size="10" fill="#e8a020" text-anchor="middle" font-weight="600">HDVI</text>
+
+      <!-- FAIRMATIC/LEEO -->
+      <circle cx="300" cy="128" r="11" fill="#e8a020"/>
+      <text x="300" y="132" font-size="7.5" fill="white" text-anchor="middle" font-weight="600">FMC</text>
+      <text x="300" y="155" font-size="10" fill="#e8a020" text-anchor="middle" font-weight="600">Fairmatic</text>
+
+      <!-- MOTIVE -->
+      <circle cx="480" cy="140" r="13" fill="#1a4dc8" opacity="0.75"/>
+      <text x="480" y="144" font-size="8" fill="white" text-anchor="middle" font-weight="600">MOT</text>
+      <text x="480" y="170" font-size="10" fill="#1a4dc8" text-anchor="middle" font-weight="600">Motive</text>
+
+      <!-- LYTX -->
+      <circle cx="530" cy="115" r="11" fill="#1a4dc8" opacity="0.6"/>
+      <text x="530" y="119" font-size="7.5" fill="white" text-anchor="middle" font-weight="600">LYT</text>
+      <text x="530" y="142" font-size="10" fill="#555" text-anchor="middle" font-weight="600">Lytx</text>
+
+      <!-- CANAL -->
+      <circle cx="135" cy="340" r="12" fill="#555"/>
+      <text x="135" y="344" font-size="8" fill="white" text-anchor="middle" font-weight="600">CAN</text>
+      <text x="135" y="368" font-size="10" fill="#555" text-anchor="middle" font-weight="600">Canal</text>
+
+      <!-- GREAT WEST -->
+      <circle cx="175" cy="380" r="13" fill="#555"/>
+      <text x="175" y="384" font-size="7.5" fill="white" text-anchor="middle" font-weight="600">GWC</text>
+      <text x="175" y="408" font-size="10" fill="#555" text-anchor="middle" font-weight="600">Great West</text>
+
+      <!-- TRAVELERS -->
+      <circle cx="660" cy="360" r="16" fill="#333"/>
+      <text x="660" y="364" font-size="8" fill="white" text-anchor="middle" font-weight="600">TRV</text>
+      <text x="660" y="392" font-size="10.5" fill="#333" text-anchor="middle" font-weight="600">Travelers /</text>
+      <text x="660" y="404" font-size="10.5" fill="#333" text-anchor="middle" font-weight="600">Nationwide</text>
+
+      <!-- KOAN / MGAs -->
+      <circle cx="115" cy="190" r="9" fill="#c8401a" opacity="0.5"/>
+      <text x="115" y="194" font-size="7" fill="white" text-anchor="middle" font-weight="600">KOA</text>
+      <text x="115" y="215" font-size="9.5" fill="#888" text-anchor="middle">Koan/MGAs</text>
+
+      <!-- Coalition etc -->
+      <circle cx="570" cy="200" r="10" fill="#2a7a4f" opacity="0.5"/>
+      <text x="570" y="204" font-size="7" fill="white" text-anchor="middle" font-weight="600">COA</text>
+      <text x="570" y="225" font-size="9.5" fill="#888" text-anchor="middle">Coalition+</text>
+
+      <!-- LEGEND -->
+      <rect x="620" y="420" width="130" height="75" rx="2" fill="white" stroke="#c8c0b0" stroke-width="1"/>
+      <text x="630" y="436" font-size="8.5" fill="#0d0f0e" font-family="'DM Mono',monospace" letter-spacing="0.1em">LEGEND</text>
+      <circle cx="635" cy="450" r="5" fill="#c8401a"/>
+      <text x="645" y="454" font-size="9" fill="#333">Direct Competitors</text>
+      <circle cx="635" cy="465" r="5" fill="#1a4dc8"/>
+      <text x="645" y="469" font-size="9" fill="#333">Telematics / Indirect</text>
+      <circle cx="635" cy="480" r="5" fill="#555"/>
+      <text x="645" y="484" font-size="9" fill="#333">Traditional Carriers</text>
+
+      <!-- SIZE KEY -->
+      <text x="75" y="500" font-size="8.5" fill="#888" font-family="'DM Mono',monospace">CIRCLE SIZE ≈ RELATIVE MARKET SCALE / FUNDING</text>
+    </svg>
+
+    <div style="margin-top:16px;display:flex;gap:16px;flex-wrap:wrap;">
+      <div style="background:var(--paper-dark);padding:10px 14px;border:1px solid var(--rule);font-size:11.5px;flex:1;min-width:200px;">
+        <strong style="display:block;margin-bottom:4px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">Upper-Left Quadrant</strong>
+        AI-native + trucking-specialist. <strong>Nirvana's home turf.</strong> HDVI and Fairmatic are here but smaller in scale.
+      </div>
+      <div style="background:var(--paper-dark);padding:10px 14px;border:1px solid var(--rule);font-size:11.5px;flex:1;min-width:200px;">
+        <strong style="display:block;margin-bottom:4px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">Upper-Right Quadrant</strong>
+        AI-capable + broad coverage. <strong>The danger zone</strong> — where Samsara + a carrier could land if they integrate.
+      </div>
+      <div style="background:var(--paper-dark);padding:10px 14px;border:1px solid var(--rule);font-size:11.5px;flex:1;min-width:200px;">
+        <strong style="display:block;margin-bottom:4px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">Lower Right Quadrant</strong>
+        Legacy + broad. <strong>Ripe for disruption</strong> — Travelers, Nationwide sit here. Vulnerable to Nirvana's value prop.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 3: GAP ANALYSIS -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-title">GAP <span>ANALYSIS</span></div>
+  </div>
+  <div class="gap-grid">
+    <div class="gap-card contested">
+      <div class="gap-card-status">● Heavily Contested</div>
+      <h4>Owner-Operator (1-Unit)<br>Standard Risk</h4>
+      <p>Progressive, Canal, Great West, and numerous MGAs all compete intensely here. Price competition is fierce. Nirvana participates but this segment has the highest churn and lowest lifetime value.</p>
+    </div>
+    <div class="gap-card uncontested">
+      <div class="gap-card-status">◎ Undercontested — Opportunity</div>
+      <h4>Mid-Market Fleet<br>(10–99 Units)</h4>
+      <p>Too large for SMB telematics discount programs, too small for enterprise carrier attention. No tech-native insurer has a purpose-built offering for this band. High value, multi-year contracts, strong data flywheel potential. <strong>Nirvana's best growth vector.</strong></p>
+    </div>
+    <div class="gap-card uncontested">
+      <div class="gap-card-status">◎ Undercontested — Opportunity</div>
+      <h4>Non-Trucking Commercial Fleets<br>(Contractors, Service, Distribution)</h4>
+      <p>Contractors, service fleets, and last-mile distributors represent a large adjacent TAM. No AI-native insurer has prioritized them. Telematics penetration is lower but growing. Nirvana's platform is already partly positioned here — it's a matter of deepening the product and go-to-market.</p>
+    </div>
+    <div class="gap-card uncontested">
+      <div class="gap-card-status">◎ Undercontested — Opportunity</div>
+      <h4>Claims Intelligence as<br>a Data Product</h4>
+      <p>Nirvana's 2× closure rate and 100% in-house claims operation generates unique loss data. No competitor is packaging claims intelligence as a standalone B2B data product or reinsurance analytics offering. This is a potential revenue layer and moat-deepening move.</p>
+    </div>
+    <div class="gap-card contested">
+      <div class="gap-card-status">● Moderately Contested</div>
+      <h4>Large Enterprise Fleets<br>(500+ Units)</h4>
+      <p>Progressive, Great West, Travelers, and Samsara's insurance partners all fight here. These accounts often require multi-line coverage, making it hard for a single-line insurer to win on full relationship value. Nirvana can win on pricing accuracy and safety ROI narrative.</p>
+    </div>
+    <div class="gap-card uncontested">
+      <div class="gap-card-status">◎ Undercontested — Opportunity</div>
+      <h4>New Authority Fleets<br>(Year 1–2 Carriers)</h4>
+      <p>Most tech-native carriers screen out new authorities due to limited loss history. Canal and Overdrive serve non-standard risk — but without telematics. A behavioral underwriting model that uses real-time driving data to qualify new authorities <em>faster</em> is an unoccupied space.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 4: COMPETITIVE MOATS -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-title">COMPETITIVE <span>MOATS</span></div>
+  </div>
+
+  <div style="border:1.5px solid var(--ink);overflow:hidden;">
+    <table style="width:100%;border-collapse:collapse;">
+      <thead>
+        <tr>
+          <th style="background:var(--ink);color:var(--paper);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;padding:10px 16px;text-align:left;font-weight:400;text-transform:uppercase;">Competitor</th>
+          <th style="background:var(--ink);color:var(--paper);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;padding:10px 16px;text-align:left;font-weight:400;text-transform:uppercase;">Primary Moat</th>
+          <th style="background:var(--ink);color:var(--paper);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;padding:10px 16px;text-align:left;font-weight:400;text-transform:uppercase;">Moat Depth</th>
+          <th style="background:var(--ink);color:var(--paper);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;padding:10px 16px;text-align:left;font-weight:400;text-transform:uppercase;">Nirvana Counter</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:12px 16px;border-bottom:1px solid var(--rule);font-weight:600;font-size:13px;">Progressive</td>
+          <td style="padding:12px 16px;border-bottom:1px solid var(--rule);font-size:12.5px;">Distribution network + brand trust + claims infrastructure. Think of it as a highway with 50 years of paving.</td>
+          <td style="padding:12px 16px;border-bottom:1px solid var(--rule);"><span style="background:var(--accent);color:white;font-family:'DM Mono',monospace;font-size:9px;padding:2px 7px;letter-spacing:0.1em;">VERY DEEP</span></td>
+          <td style="padding:12px 16px;border-bottom:1px solid var(--rule);font-size:12px;">Price accuracy + real-time behavioral rewards. Target fleets actively penalized by Progressive's rate hikes.</td>
+        </tr>
+        <tr style="background:var(--paper-dark);">
+          <td style="padding:12px 16px;border-bottom:1px solid var(--rule);font-weight:600;font-size:13px;">Samsara</td>
+          <td style="padding:12px 16px;border-bottom:1px solid var(--rule);font-size:12.5px;">Daily operational data relationships with tens of thousands of fleets — the meter is always running.</td>
+          <td style="padding:12px 16px;border-bottom:1px solid var(--rule);"><span style="background:#e8a020;color:white;font-family:'DM Mono',monospace;font-size:9px;padding:2px 7px;letter-spacing:0.1em;">DEEP</span></td>
+          <td style="padding:12px 16px;border-bottom:1px solid var(--rule);font-size:12px;">Maintain Samsara integration partnerships. Build deeper data-sharing agreements before Samsara can launch a competing insurance product.</td>
+        </tr>
+        <tr>
+          <td style="padding:12px 16px;border-bottom:1px solid var(--rule);font-weight:600;font-size:13px;">Great West</td>
+          <td style="padding:12px 16px;border-bottom:1px solid var(--rule);font-size:12.5px;">Emotional trust + claims reputation. Like a family doctor who's been with you for 20 years — hard to leave.</td>
+          <td style="padding:12px 16px;border-bottom:1px solid var(--rule);"><span style="background:#e8a020;color:white;font-family:'DM Mono',monospace;font-size:9px;padding:2px 7px;letter-spacing:0.1em;">DEEP</span></td>
+          <td style="padding:12px 16px;border-bottom:1px solid var(--rule);font-size:12px;">Build own claims excellence narrative. 2× closure rate is the counter-proof point. Own the "fair pricing for safe fleets" story.</td>
+        </tr>
+        <tr style="background:var(--paper-dark);">
+          <td style="padding:12px 16px;border-bottom:1px solid var(--rule);font-weight:600;font-size:13px;">HDVI</td>
+          <td style="padding:12px 16px;border-bottom:1px solid var(--rule);font-size:12.5px;">Monthly dynamic pricing product (HDVI Shift) — first-mover on real-time premium adjustment.</td>
+          <td style="padding:12px 16px;border-bottom:1px solid var(--rule);"><span style="background:#2a7a4f;color:white;font-family:'DM Mono',monospace;font-size:9px;padding:2px 7px;letter-spacing:0.1em;">MODERATE</span></td>
+          <td style="padding:12px 16px;border-bottom:1px solid var(--rule);font-size:12px;">30B-mile model depth + safety coaching OS creates compounding advantage that HDVI's platform doesn't replicate.</td>
+        </tr>
+        <tr>
+          <td style="padding:12px 16px;border-bottom:1px solid var(--rule);font-weight:600;font-size:13px;">Canal</td>
+          <td style="padding:12px 16px;border-bottom:1px solid var(--rule);font-size:12.5px;">Non-standard risk appetite + long-standing agent relationships in specialty transportation.</td>
+          <td style="padding:12px 16px;border-bottom:1px solid var(--rule);"><span style="background:#2a7a4f;color:white;font-family:'DM Mono',monospace;font-size:9px;padding:2px 7px;letter-spacing:0.1em;">MODERATE</span></td>
+          <td style="padding:12px 16px;border-bottom:1px solid var(--rule);font-size:12px;">Nirvana doesn't need to attack Canal's non-standard segment. Focus on standard risk where Nirvana's pricing advantage is sharpest.</td>
+        </tr>
+        <tr style="background:var(--paper-dark);">
+          <td style="padding:12px 16px;font-weight:600;font-size:13px;">Travelers / Nationwide</td>
+          <td style="padding:12px 16px;font-size:12.5px;">Multi-line bundling. Like a hotel chain — you stay because everything (gym, restaurant, spa) is in one building.</td>
+          <td style="padding:12px 16px;"><span style="background:#2a7a4f;color:white;font-family:'DM Mono',monospace;font-size:9px;padding:2px 7px;letter-spacing:0.1em;">MODERATE</span></td>
+          <td style="padding:12px 16px;font-size:12px;">Partner with commercial P&C brokers rather than competing for bundle ownership. Win the auto line; let the broker handle the rest.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SECTION 5: THREAT ASSESSMENT -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div class="section-title">THREAT <span>ASSESSMENT</span></div>
+  </div>
+
+  <div class="callout">
+    <strong>Headline finding:</strong> Progressive Commercial is the largest immediate competitive threat by market share and distribution. Samsara is the largest <em>emerging</em> structural threat — it has the data, the fleet relationships, and the capital to enter insurance if it chooses. The two threats require fundamentally different responses.
+  </div>
+
+  <table class="threat-table" style="margin-top:20px;">
+    <thead>
+      <tr>
+        <th>Competitor</th>
+        <th>Threat Type</th>
+        <th>Threat Level</th>
+        <th>Time Horizon</th>
+        <th>Trigger Event to Watch</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Progressive Commercial</strong></td>
+        <td>Market share erosion + agent capture</td>
+        <td>
+          <div class="threat-meter">
+            <div class="threat-pip filled"></div><div class="threat-pip filled"></div><div class="threat-pip filled"></div><div class="threat-pip filled"></div><div class="threat-pip filled"></div>
+          </div>
+        </td>
+        <td>Immediate</td>
+        <td>Progressive deepens Smart Haul ELD program into full behavioral pricing with mid-term rate adjustments</td>
+      </tr>
+      <tr>
+        <td><strong>Samsara</strong></td>
+        <td>Structural data displacement + insurance entry</td>
+        <td>
+          <div class="threat-meter">
+            <div class="threat-pip filled"></div><div class="threat-pip filled"></div><div class="threat-pip filled"></div><div class="threat-pip filled"></div><div class="threat-pip"></div>
+          </div>
+        </td>
+        <td>12–24 months</td>
+        <td>Samsara announces MGA, carrier acquisition, or deep insurance partnership beyond current discounts</td>
+      </tr>
+      <tr>
+        <td><strong>HDVI</strong></td>
+        <td>Direct product competition (dynamic pricing)</td>
+        <td>
+          <div class="threat-meter">
+            <div class="threat-pip filled med"></div><div class="threat-pip filled med"></div><div class="threat-pip filled med"></div><div class="threat-pip"></div><div class="threat-pip"></div>
+          </div>
+        </td>
+        <td>Immediate</td>
+        <td>HDVI raises Series C, scales national distribution aggressively, or is acquired by a large carrier</td>
+      </tr>
+      <tr>
+        <td><strong>Fairmatic / Leeo</strong></td>
+        <td>Broker channel competition</td>
+        <td>
+          <div class="threat-meter">
+            <div class="threat-pip filled med"></div><div class="threat-pip filled med"></div><div class="threat-pip filled med"></div><div class="threat-pip"></div><div class="threat-pip"></div>
+          </div>
+        </td>
+        <td>Immediate</td>
+        <td>Successful rebrand + new CEO executes broker strategy; captures agent relationships Nirvana hasn't locked up</td>
+      </tr>
+      <tr>
+        <td><strong>Motive</strong></td>
+        <td>SMB data encirclement</td>
+        <td>
+          <div class="threat-meter">
+            <div class="threat-pip filled med"></div><div class="threat-pip filled med"></div><div class="threat-pip"></div><div class="threat-pip"></div><div class="threat-pip"></div>
+          </div>
+        </td>
+        <td>18–36 months</td>
+        <td>Motive launches embedded insurance product within fleet management platform for 1–9 unit carriers</td>
+      </tr>
+      <tr>
+        <td><strong>Great West Casualty</strong></td>
+        <td>Agent relationship stickiness</td>
+        <td>
+          <div class="threat-meter">
+            <div class="threat-pip filled low"></div><div class="threat-pip filled low"></div><div class="threat-pip"></div><div class="threat-pip"></div><div class="threat-pip"></div>
+          </div>
+        </td>
+        <td>Ongoing</td>
+        <td>GWC partners with a telematics provider and begins dynamic pricing — unlikely near-term given culture</td>
+      </tr>
+      <tr>
+        <td><strong>Coalition / Corvus</strong></td>
+        <td>Adjacent insurtech expansion</td>
+        <td>
+          <div class="threat-meter">
+            <div class="threat-pip filled low"></div><div class="threat-pip"></div><div class="threat-pip"></div><div class="threat-pip"></div><div class="threat-pip"></div>
+          </div>
+        </td>
+        <td>3+ years</td>
+        <td>Coalition acquires a trucking-focused MGA or specialty carrier to enter commercial auto</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:24px;background:var(--ink);color:white;padding:22px 28px;">
+    <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.2em;color:var(--accent);margin-bottom:10px;">/// PRIMARY THREAT NARRATIVE</div>
+    <p style="font-size:13.5px;line-height:1.75;color:#d8d4cb;max-width:800px;">
+      <strong style="color:white;">Progressive Commercial is the most dangerous competitor today</strong> — not because they're innovating, but because they don't need to. Their distribution network is a fortress: tens of thousands of independent agents who've placed trucking business with them for decades. Nirvana is playing offense in Progressive's territory, and that's the right move — but the risk is that Progressive responds by deepening their Smart Haul telematics-to-pricing integration. Think of it like this: Nirvana built a faster car. Progressive owns the highway and all the gas stations. The strategic imperative is to <strong>make Nirvana's car so obviously better that fleets will seek out the back roads.</strong>
+    </p>
+  </div>
+</div>
+
+<!-- SECTION 6: OPPORTUNITY -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <div class="section-title">OPPORTUNITY <span>IDENTIFICATION</span></div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="col-head">Underserved Market Segments</div>
+      <ul class="intel-list">
+        <li><strong>Mid-market fleets (10–99 units)</strong> — The exact middle child of the market. Too big for SMB programs, too small for enterprise carriers. No tech-native insurer has a purpose-built GTM for this segment.</li>
+        <li><strong>New authority carriers (Year 0–2)</strong> — Behavioral data underwriting can qualify new carriers faster than loss history alone. A "new authority track" program would be a market-creating move.</li>
+        <li><strong>Non-trucking commercial fleets</strong> — Contractors, service fleets, distributors. Nirvana already serves this — the opportunity is to build dedicated underwriting models and marketing for it rather than treating it as secondary.</li>
+        <li><strong>Safety-motivated fleet operators</strong> — Fleets that invest in Samsara/Motive but haven't found an insurer that rewards them for it. Nirvana's behavioral pricing IS the reward — the opportunity is making this message land harder in safety-forward fleet communities.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="col-head">Underserved Product/Platform Gaps</div>
+      <ul class="intel-list">
+        <li><strong>Claims intelligence as a data product</strong> — Nirvana's 2× closure rate generates loss data no one else has. Selling this as analytics to reinsurers or fleet operators is a new revenue layer.</li>
+        <li><strong>Dynamic safety coaching incentives</strong> — Proactive premium reduction tied to completed coaching milestones. No competitor pairs insurance price with learning outcomes in real time.</li>
+        <li><strong>Fleet risk scoring API</strong> — A B2B data product: fleet operators and brokers pay for real-time risk scores as a standalone tool. Creates pipeline and moat simultaneously.</li>
+        <li><strong>Multi-year locked pricing for top-quartile fleets</strong> — Reward the safest fleets with price certainty. Drives retention of the most profitable accounts and makes churn prohibitively expensive for top customers.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 7: STRATEGY -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">08</div>
+    <div class="section-title">STRATEGIC <span>RECOMMENDATION</span></div>
+  </div>
+
+  <div class="strategy-grid">
+    <div class="strategy-card">
+      <div class="strategy-num">01</div>
+      <div class="strategy-title">OWN THE MID-MARKET BAND AS A NAMED SEGMENT</div>
+      <div class="strategy-body">Build a purpose-designed offer for 10–99 unit fleets: dedicated underwriting parameters, named CSM motion, safety coaching cadence, and pricing narrative. This is the highest-value uncontested band. No competitor has planted a flag here. Plant yours first. Think of this like building the best coffee shop on a block that only has fast food chains — you don't need to be everywhere, you just need to be undeniably better for your customer.</div>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-num">02</div>
+      <div class="strategy-title">LOCK IN TELEMATICS DATA PARTNERSHIPS BEFORE SAMSARA MOVES</div>
+      <div class="strategy-body">Samsara's insurance marketplace currently facilitates discounts via third parties. Nirvana should pursue a formal preferred-partner relationship — or at minimum deep API integration — that makes it expensive for Samsara to launch a competing product without disrupting existing Nirvana-Samsara fleet customers. The goal is to be so embedded in Samsara's data flow that a competitive move requires Samsara to hurt its own customers to execute.</div>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-num">03</div>
+      <div class="strategy-title">COMMODITIZE THE AGENT CHANNEL — DON'T FIGHT IT</div>
+      <div class="strategy-body">Progressive's greatest moat is its agent network. Rather than trying to build a competing direct-to-fleet channel alone, invest in making Nirvana the most agent-friendly AI insurer in trucking. Give agents a risk score tool, a fast-quote API, and real-time portfolio analytics. Agents who feel empowered by Nirvana's data will route business to it — and agents control the majority of trucking insurance placements.</div>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-num">04</div>
+      <div class="strategy-title">BUILD THE FLYWHEEL, NOT THE PRODUCT PORTFOLIO</div>
+      <div class="strategy-body">Nirvana's core advantage is that every mile driven, every claim filed, and every coaching interaction makes its model better. Resist the temptation to chase adjacent lines (cyber, property, workers' comp) before the flywheel is fully spinning. The data compounding advantage grows faster than any product expansion will. The 30B-mile moat only works if Nirvana keeps adding miles faster than anyone else can — which requires retention, not diversification.</div>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-num">05</div>
+      <div class="strategy-title">WEAPONIZE THE CLAIMS OPERATION AS MARKETING</div>
+      <div class="strategy-body">2× industry closure rate is not a footnote — it's the headline. Trucking fleets measure insurance value by what happens when something goes wrong, not when nothing does. Build case studies, publish closure benchmarks, and create a "claims index" that makes Nirvana the transparent standard-setter. This repositions claims from a cost center to the primary reason a safety-conscious fleet operator would never switch.</div>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-num">06</div>
+      <div class="strategy-title">LAUNCH A "NEW AUTHORITY" BEHAVIORAL UNDERWRITING TRACK</div>
+      <div class="strategy-body">New carriers (Year 0–2) are underserved by tech-native insurers and overcharged by legacy ones. A behavioral underwriting program — where real-time telematics data substitutes for loss history — is a market-creating opportunity that Canal and Overdrive serve with traditional tools. Nirvana's data model is uniquely suited to price new authorities fairly. This is an enrollment funnel: onboard them early, retain them as they grow into fleets.</div>
+    </div>
+  </div>
+</div>
+
+<!-- VERDICT -->
+<div class="verdict">
+  <p>
+    Nirvana's fundamental position is strong — <strong>no single competitor replicates the full stack of AI underwriting + in-house claims + real-time safety coaching at Nirvana's data depth and growth rate.</strong> The market is large enough ($167B+ and growing at 8%+ CAGR), the incumbent pricing model is structurally broken for safe fleets, and the regulatory and capital barriers to entry are real. The risks are not competitive in the traditional sense — they are execution risks. The flywheel must spin faster than Progressive can evolve, faster than Samsara can enter, and faster than HDVI can scale. <strong>Nirvana wins by being the most irresistibly fair insurer for safe fleets, the fastest claims operation in trucking, and the deepest behavioral data asset in commercial auto.</strong> That combination — done well at Series D pace — is a category-defining position.
+  </p>
+</div>
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <span>NIRVANA INSURANCE — COMPETITIVE INTELLIGENCE BRIEF — Q1 2026</span>
+  <span>PROPRIETARY & CONFIDENTIAL</span>
+</div>
+
+</body>
+</html>
